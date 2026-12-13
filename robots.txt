@@ -1,5 +1,3 @@
-
 User-agent: *
 Allow: /
-
-Sitemap: https://nandishsoftware.live/sitemap.xml
+Sitemap: https://nandishsoftwares.live/sitemap.xml
