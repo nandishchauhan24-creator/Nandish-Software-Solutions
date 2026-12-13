@@ -1,0 +1,9 @@
+NANDISH SOFTWARES SOLUTIONS WEBSITE
+
+IMPORTANT: Upload the CONTENTS of this folder to the ROOT of your GitHub Pages repository.
+Do not upload this folder as a nested folder.
+
+Your repository root must show: index.html, styles.css, script.js, assets/ and the service HTML pages.
+The assets/ folder must contain nandish-logo.svg, nandish-logo.png, sample-restaurant-pos.png, sample-retail-billing.png and sample-token-display.png.
+
+In GitHub: Add file -> Upload files. Drag all files and folders from this extracted folder, including the assets folder, into the repository root. Commit changes.
