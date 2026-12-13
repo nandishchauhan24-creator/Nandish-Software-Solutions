@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-labelledby="title desc">
+<title id="title">Nandish Softwares Solutions logo</title><desc id="desc">Royal navy and gold geometric N monogram with company wordmark.</desc>
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e2a8"/><stop offset=".5" stop-color="#c99a45"/><stop offset="1" stop-color="#8f6728"/></linearGradient>
+  <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142c50"/><stop offset="1" stop-color="#07152a"/></linearGradient>
+</defs>
+<rect x="5" y="8" width="104" height="104" rx="24" fill="url(#navy)" stroke="url(#gold)" stroke-width="3"/>
+<path d="M28 84V36h12l36 34V36h12v48H76L40 50v34z" fill="url(#gold)"/>
+<path d="M28 36l48 48" stroke="#fff2cf" stroke-opacity=".32" stroke-width="2"/>
+<text x="132" y="61" font-family="Arial,Helvetica,sans-serif" font-size="39" font-weight="800" letter-spacing="2" fill="#102443">NANDISH</text>
+<text x="135" y="89" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" letter-spacing="4" fill="#b18439">SOFTWARES SOLUTIONS</text>
+</svg>
