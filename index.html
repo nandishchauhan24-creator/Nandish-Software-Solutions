@@ -50,12 +50,11 @@
       <img src="assets/nandish-logo.svg" alt="Nandish Softwares Solutions Logo">
     </a>
 
-    <button class="menu-toggle" aria-label="Open menu"
-      onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle>
       ☰
     </button>
 
-    <nav class="nav-links">
+    <nav class="nav-links" id="primary-navigation">
       <a href="#services">Services</a>
       <a href="#samples">Our Work</a>
       <a href="#about">About</a>
