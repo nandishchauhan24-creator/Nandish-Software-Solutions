@@ -33,3 +33,21 @@ function sendEnquiry(event) {
   const body = `Hello Nandish Softwares Solutions,\nName: ${name}\nPhone: ${phone}\nRequirement: ${need}\nDetails: ${message}`;
   window.open('https://wa.me/919896469453?text=' + encodeURIComponent(body), '_blank', 'noopener,noreferrer');
 }
+
+
+// Customer support ticket hand-off. Ticket references are generated client-side;
+// the customer confirms submission by pressing Send in WhatsApp.
+function raiseTicket(event) {
+  event.preventDefault();
+  const val = id => document.getElementById(id)?.value?.trim() || '';
+  const name = val('ticket-name'), phone = val('ticket-phone');
+  const product = val('ticket-product'), type = val('ticket-type'), description = val('ticket-description');
+  if (!name || !phone || !product || !type || !description) return;
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 10 || digits.length > 13) { alert('Please enter a valid mobile number.'); return; }
+  const ticketId = 'NSS-' + new Date().toISOString().slice(2,10).replace(/-/g,'') + '-' + Math.random().toString(36).slice(2,7).toUpperCase();
+  const body = `NEW CUSTOMER SUPPORT TICKET\nTicket Reference: ${ticketId}\nName: ${name}\nMobile: ${phone}\nEmail: ${val('ticket-email') || 'Not provided'}\nProduct: ${product}\nIssue: ${type}\nPriority: ${val('ticket-priority')}\nDescription: ${description}\n\nPlease acknowledge this support request.`;
+  window.open('https://wa.me/919896469453?text=' + encodeURIComponent(body), '_blank', 'noopener,noreferrer');
+  const button = event.currentTarget.querySelector('button[type="submit"]');
+  if (button) button.innerHTML = 'WhatsApp opened · Send your ticket ↗';
+}
