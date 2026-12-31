@@ -51,3 +51,25 @@ function raiseTicket(event) {
   const button = event.currentTarget.querySelector('button[type="submit"]');
   if (button) button.innerHTML = 'WhatsApp opened · Send your ticket ↗';
 }
+
+
+// Cinematic homepage slideshow (gracefully pauses for reduced-motion users)
+(() => {
+  const slides = [...document.querySelectorAll('.hero-slide')];
+  if (slides.length < 2) return;
+  const titles = ['Restaurant POS & Billing', 'Retail Billing Solutions', 'Digital Token Display'];
+  const bars = [...document.querySelectorAll('.slide-progress i')];
+  const title = document.getElementById('slide-title');
+  const count = document.getElementById('slide-count');
+  let current = 0;
+  const show = n => {
+    slides.forEach((slide, i) => slide.classList.toggle('is-active', i === n));
+    bars.forEach((bar, i) => bar.classList.toggle('active', i === n));
+    if (title) title.textContent = titles[n] || 'Business Software Solutions';
+    if (count) count.textContent = String(n + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+  };
+  show(0);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.setInterval(() => { current = (current + 1) % slides.length; show(current); }, 4800);
+  }
+})();

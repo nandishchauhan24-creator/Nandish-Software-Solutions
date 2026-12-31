@@ -8,9 +8,19 @@ service cloud.firestore {
     match /supportTickets/{ticketId} {
       allow create: if request.resource.data.keys().hasAll([
         'ticketId','name','phone','email','product','issueType','priority','description','status','adminReply','createdAt'
-      ]) && request.resource.data.name is string && request.resource.data.name.size() > 0
-        && request.resource.data.phone is string && request.resource.data.description is string
-        && request.resource.data.description.size() > 0 && request.resource.data.status == 'Open';
+      ])
+      && request.resource.data.keys().hasOnly([
+        'ticketId','name','phone','email','product','issueType','priority','description','status','adminReply','createdAt'
+      ])
+      && request.resource.data.ticketId is string
+      && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100
+      && request.resource.data.phone is string && request.resource.data.phone.size() >= 10 && request.resource.data.phone.size() <= 16
+      && request.resource.data.email is string && request.resource.data.email.size() <= 160
+      && request.resource.data.product is string && request.resource.data.issueType is string
+      && request.resource.data.priority is string
+      && request.resource.data.description is string && request.resource.data.description.size() > 0 && request.resource.data.description.size() <= 3000
+      && request.resource.data.status == 'Open' && request.resource.data.adminReply == ''
+      && request.resource.data.createdAt == request.time;
       allow read, update, delete: if isAdmin();
     }
     match /admins/{uid} {

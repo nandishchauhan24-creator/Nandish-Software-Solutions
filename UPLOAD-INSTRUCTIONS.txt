@@ -1,9 +1,9 @@
-NANDISH SOFTWARES SOLUTIONS WEBSITE
+NANDISH SOFTWARES SOLUTIONS — FINAL WEBSITE PACKAGE
 
-IMPORTANT: Upload the CONTENTS of this folder to the ROOT of your GitHub Pages repository.
-Do not upload this folder as a nested folder.
+1. Upload the CONTENTS of this folder (not the outer folder) into the root of your GitHub Pages repository, branch main.
+2. Commit changes and wait for GitHub Pages deployment to finish.
+3. Firebase rules: copy firestore.rules into Firebase Console > Firestore Database > Rules > Publish.
+4. Create admin Auth user, then create Firestore collection admins with a document ID exactly equal to that user's UID and field role (string) = admin.
+5. Test https://nandishsoftwares.live/ then /support.html and /admin.html.
 
-Your repository root must show: index.html, styles.css, script.js, assets/ and the service HTML pages.
-The assets/ folder must contain nandish-logo.svg, nandish-logo.png, sample-restaurant-pos.png, sample-retail-billing.png and sample-token-display.png.
-
-In GitHub: Add file -> Upload files. Drag all files and folders from this extracted folder, including the assets folder, into the repository root. Commit changes.
+Read FIREBASE-SETUP.md for full steps.

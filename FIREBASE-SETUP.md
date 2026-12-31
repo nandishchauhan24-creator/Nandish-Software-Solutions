@@ -1,29 +1,38 @@
-# Nandish Softwares Solutions — Support dashboard setup
+# Nandish Softwares Solutions — complete website + support setup
 
-The site is hosted on static GitHub Pages. Firebase Authentication + Cloud Firestore provide secure ticket storage and admin access.
+## Upload the website
+Upload **all files and folders inside this ZIP** to the ROOT of the GitHub Pages repository on the published branch (normally `main`). Do not upload the outer ZIP folder. Keep `index.html`, `support.html`, `admin.html`, `firebase-config.js`, `support.js`, `admin.js`, `script.js`, `styles.css`, `firestore.rules`, and `assets/` at repository root / directly under root as shown. Commit the changes.
 
-## 1. Firebase project
-1. Open https://console.firebase.google.com/ and create a dedicated project (suggested ID: `nandish-website-support`).
-2. Add a Web app in Project settings.
-3. Copy its web configuration into `firebase-config.js`, replacing all `PASTE_...` values.
-4. Build → Firestore Database → Create database.
-5. Build → Authentication → Sign-in method → enable Email/Password.
+After GitHub Pages deploys, test:
+- Main website: https://nandishsoftwares.live/
+- Customer support: https://nandishsoftwares.live/support.html
+- Admin dashboard: https://nandishsoftwares.live/admin.html
 
-## 2. Admin account
-1. Authentication → Users → Add user; create the admin email/password.
-2. Copy the user's UID.
-3. Firestore → create collection `admins`.
-4. Create a document with document ID exactly equal to that UID. Add field `role` (string) = `admin`.
-5. Keep the password private. Never add admin credentials to website code.
+## Firebase project already configured in this package
+The `firebase-config.js` file contains the web app config for project `nandish-website-support`. Do not replace it with the npm SDK version or rename `firebaseConfig`, `db`, or `auth` exports. The support and admin scripts import the same module.
 
-## 3. Security rules
-Open Firestore → Rules, paste the contents of `firestore.rules`, then Publish.
-Visitors can create tickets. Only signed-in users with an `admins/{uid}` document can read/update tickets.
+## Enable authentication
+Firebase Console → Build → Authentication → Sign-in method → Email/Password → Enable → Save.
 
-## 4. Publish
-Upload all files in this folder to the ROOT of your GitHub Pages repository (not inside a nested folder).
-Customer form: https://nandishsoftwares.live/support.html
-Admin dashboard: https://nandishsoftwares.live/admin.html
+## Create the admin login
+1. Authentication → Users → Add user. Create the admin email and password.
+2. Copy the UID shown for that new user (do not share the password).
+3. Open Firestore Database → Data → Start collection. Collection ID: `admins`.
+4. Document ID: paste the exact Authentication UID. Add field `role`, type `string`, value `admin`. Save.
+5. The admin dashboard checks for this document; creating an Authentication user alone is not enough.
 
-## Limitations / next phase
-Ticket submissions and admin status/reply updates are stored in Firestore after setup. This version does not yet send email/SMS notifications or provide customers a public ticket-status lookup. The WhatsApp support link remains available as a fallback.
+## Publish Firestore rules
+Firestore Database → Rules. Replace the rules with the complete contents of `firestore.rules` in this ZIP and click **Publish**. These rules allow public ticket creation with validated fields; only authenticated users whose UID has a matching `admins/{uid}` document can read or update tickets. Do not make the collection publicly readable.
+
+## Quick test
+1. Open `/support.html`, submit one test ticket.
+2. Open `/admin.html`, sign in with the admin email/password.
+3. Confirm the ticket appears; change status or add a reply and save.
+
+## Troubleshooting
+- If a page is 404 / does not load, confirm `support.html` is at repository root and GitHub Pages deployment completed successfully (Actions → Pages build and deployment).
+- If the page opens but ticket submission fails, open browser DevTools → Console and check Firebase project, Firestore database and published rules.
+- If admin sign-in works but tickets do not load, check the `admins` document ID matches the Auth UID exactly.
+- `feature_collector.js` deprecation warning is unrelated to this site's Firebase code.
+
+No email/SMS notification or public ticket lookup is included. WhatsApp support remains available as fallback.

@@ -1,12 +1,11 @@
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,collection,getDocs,query,orderBy,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import {firebaseConfig} from "./firebase-config.js";
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);let tickets=[];
-$("login-btn").addEventListener("click",async()=>{ $("login-message").textContent="Signing in…";try{await signInWithEmailAndPassword(auth,$("admin-email").value.trim(),$("admin-password").value);}catch(e){$("login-message").textContent="Sign-in failed. Check credentials and Firebase setup.";}});
+import {signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {collection,getDocs,query,orderBy,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {auth,db} from "./firebase-config.js";
+const $=id=>document.getElementById(id);let tickets=[];
+$("login-btn").addEventListener("click",async()=>{ $("login-message").textContent="Signing in…";try{await signInWithEmailAndPassword(auth,$("admin-email").value.trim(),$("admin-password").value);}catch(e){console.error(e);$("login-message").textContent="Sign-in failed: "+(e.code||e.message||"check credentials and Firebase setup");}});
 $("logout-btn").addEventListener("click",()=>signOut(auth));$("refresh-btn").addEventListener("click",loadTickets);$("filter").addEventListener("change",render);$("search").addEventListener("input",render);
 onAuthStateChanged(auth,user=>{$("login-panel").hidden=!!user;$("dashboard").hidden=!user;if(user)loadTickets();});
-async function loadTickets(){ $("ticket-list").innerHTML='<div class="admin-empty">Loading tickets…</div>';try{const snap=await getDocs(query(collection(db,"supportTickets"),orderBy("createdAt","desc")));tickets=snap.docs.map(d=>({id:d.id,...d.data()}));render();}catch(e){$("ticket-list").innerHTML='<div class="admin-empty">Could not load tickets. Check Firestore rules and admin access.</div>';}}
+async function loadTickets(){ $("ticket-list").innerHTML='<div class="admin-empty">Loading tickets…</div>';try{const snap=await getDocs(query(collection(db,"supportTickets"),orderBy("createdAt","desc")));tickets=snap.docs.map(d=>({id:d.id,...d.data()}));render();}catch(e){console.error(e);$("ticket-list").innerHTML='<div class="admin-empty">Could not load tickets: '+safe(e.code||e.message||"check Firestore rules and admin access")+'</div>';}}
 function safe(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function render(){const status=$("filter").value,term=$("search").value.toLowerCase(),rows=tickets.filter(t=>(status==="All"||t.status===status)&&[t.ticketId,t.name,t.phone,t.product,t.issueType].join(" ").toLowerCase().includes(term));
 if(!rows.length){$("ticket-list").innerHTML='<div class="admin-empty">No matching tickets found.</div>';return;}
